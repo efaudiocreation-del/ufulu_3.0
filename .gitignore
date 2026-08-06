@@ -7,6 +7,7 @@
 build/
 dist/
 *.spec
+installer/
 
 # Caché Python
 __pycache__/
