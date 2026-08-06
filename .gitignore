@@ -25,7 +25,6 @@ Desktop.ini
 
 # Datos generados
 *.npz
-estado.txt
 
 # IDE
 .vscode/

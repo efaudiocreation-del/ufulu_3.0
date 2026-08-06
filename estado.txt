@@ -1,0 +1,42 @@
+=== UFULU SUITE v4 — ESTADO DEL PROYECTO ===
+Fecha: 2026-08-06
+
+## REPOSITORIO
+- Rama: v4
+- Remote: git@github.com:efaudiocreation-del/ufulu_3.0.git
+- .gitignore configurado (excluye dist/, build/, .venv/, __pycache__/, *.spec, installer/)
+
+## ULTIMOS CAMBIOS
+- Optimizada carga de audio en DJ (resample_poly scipy, carga asíncrona, BPM en background)
+- Fix en ui/dj_pest.py: waveform usa data[:, 0] en vez de data.mean(axis=1)
+- Creado UFULU_Suit_Installer.iss para Inno Setup
+
+## PARA COMPILAR Y CREAR INSTALADOR
+
+### Requisitos previos
+- Python 3.14 instalado en el sistema
+- Paquetes: pyinstaller, pyqt6, sounddevice, soundfile, numpy, scipy, librosa, pyrubberband, sklearn, umap, noisereduce, pydub, mutagen
+- Inno Setup 6: https://jrsoftware.org/isinfo.php
+
+### Paso 1: Compilar con PyInstaller (modo onedir)
+```
+python -m PyInstaller UFULU_Suit.spec --noconfirm
+```
+Esto genera: dist/UFULU_Suit/UFULU_Suit.exe (~300-400 MB)
+Tiempo estimado: 5-10 minutos
+
+### Paso 2: Crear instalador con Inno Setup
+- Abrir UFULU_Suit_Installer.iss en Inno Setup Compiler
+- Compilar (Ctrl+F9)
+Esto genera: installer/UFULU_Suit_v4_Setup.exe (~150 MB comprimido)
+
+### Paso 3: Probar
+- Ejecutar installer/UFULU_Suit_v4_Setup.exe
+- Verificar que instala en Program Files\UFULU Suite
+- Verificar que crea datos en Documents\UFULU\data\
+- Verificar acceso directo en Escritorio
+
+### NOTAS
+- El .spec ya está configurado para incluir assets, proverbios.txt, genre_definitions.py
+- Si faltan imports ocultos, añadirlos en hiddenimports del .spec
+- El instalador copia proverbios.txt y manuales a Documents\UFULU\data\
